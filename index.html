@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Acessível — Início</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --surface: #f2f2f2;
+      --primary: #0047ab;
+      --primary-text: #ffffff;
+      --border: #333333;
+      --font-scale: 1;
+    }
+
+    body.alto-contraste {
+      --bg: #000000;
+      --text: #ffff00;
+      --surface: #1a1a1a;
+      --primary: #ffff00;
+      --primary-text: #000000;
+      --border: #ffff00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: calc(18px * var(--font-scale));
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--primary);
+      color: var(--primary-text);
+      padding: 12px 18px;
+      font-weight: bold;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    header, main, footer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .barra-acessibilidade {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface);
+      padding: 12px;
+      border: 2px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    button {
+      background: var(--primary);
+      color: var(--primary-text);
+      border: 2px solid var(--border);
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text);
+      font-weight: bold;
+    }
+
+    section {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
+
+  <header>
+    <div class="barra-acessibilidade" role="region" aria-label="Ferramentas de acessibilidade">
+      <button type="button" id="btn-contraste" aria-pressed="false">Alternar alto contraste</button>
+      <button type="button" id="btn-aumentar-fonte">Aumentar letra (+)</button>
+      <button type="button" id="btn-diminuir-fonte">Diminuir letra (-)</button>
+    </div>
+
+    <h1>Portal de Informações Acessíveis</h1>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="#sobre">Sobre o projeto</a></li>
+        <li><a href="#servicos">Serviços e recursos</a></li>
+        <li><a href="#contato">Fale conosco</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal" tabindex="-1">
+    <section id="sobre" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">Sobre o projeto</h2>
+      <p>
+        Este espaço foi estruturado com títulos hierárquicos, alto contraste e suporte a leitores de tela para facilitar a leitura e a navegação por teclado.
+      </p>
+    </section>
+
+    <section id="servicos" aria-labelledby="titulo-servicos">
+      <h2 id="titulo-servicos">Serviços e recursos</h2>
+      <p>
+        Utilize a tecla <strong>Tab</strong> para percorrer botões e links ou as teclas de atalho do seu leitor de tela para saltar entre títulos.
+      </p>
+      <p>
+        <a href="#contato">Acesse a seção de contato para enviar sua mensagem</a>.
+      </p>
+    </section>
+
+    <section id="contato" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Fale conosco</h2>
+      <p>E-mail de atendimento: contato@exemploacessivel.com.br</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Conteúdo desenvolvido com foco em acessibilidade web.</p>
+  </footer>
+
+  <script>
+    const btnContraste = document.getElementById("btn-contraste");
+    const btnAumentar = document.getElementById("btn-aumentar-fonte");
+    const btnDiminuir = document.getElementById("btn-diminuir-fonte");
+
+    let escala = 1;
+
+    btnContraste.addEventListener("click", () => {
+      const ativo = document.body.classList.toggle("alto-contraste");
+      btnContraste.setAttribute("aria-pressed", String(ativo));
+    });
+
+    btnAumentar.addEventListener("click", () => {
+      escala = Math.min(1.6, Number((escala + 0.1).toFixed(1)));
+      document.documentElement.style.setProperty("--font-scale", escala);
+    });
+
+    btnDiminuir.addEventListener("click", () => {
+      escala = Math.max(0.9, Number((escala - 0.1).toFixed(1)));
+      document.documentElement.style.setProperty("--font-scale", escala);
+    });
+  </script>
+</body>
+</html>
+<link rel="stylesheet" href="style.css" />

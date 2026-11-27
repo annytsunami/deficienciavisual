@@ -1,0 +1,221 @@
+/* =========================================================
+   1. VARIÁVEIS E TEMAS (Padrão e Alto Contraste)
+   ========================================================= */
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --surface: #f4f4f4;
+  --primary: #0047ab;
+  --primary-hover: #003380;
+  --primary-text: #ffffff;
+  --link: #003d99;
+  --border: #222222;
+  --focus-ring: #d9381e;
+  --font-scale: 1;
+}
+
+/* Tema de Alto Contraste para baixa visão */
+body.alto-contraste {
+  --bg: #000000;
+  --text: #ffff00;
+  --surface: #121212;
+  --primary: #ffff00;
+  --primary-hover: #e6e600;
+  --primary-text: #000000;
+  --link: #00ffff;
+  --border: #ffff00;
+  --focus-ring: #00ffff;
+}
+
+/* =========================================================
+   2. RESET E TIPOGRAFIA LEGÍVEL
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: calc(18px * var(--font-scale));
+  line-height: 1.65;
+  letter-spacing: 0.02em;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Evita linhas de texto muito longas (facilita leitura) */
+p,
+li {
+  max-width: 70ch;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: calc(2rem * var(--font-scale));
+}
+
+h2 {
+  font-size: calc(1.5rem * var(--font-scale));
+}
+
+/* =========================================================
+   3. FOCO DE TECLADO E LINK DE PULAR CONTEÚDO
+   ========================================================= */
+:focus-visible {
+  outline: 4px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  background: var(--primary);
+  color: var(--primary-text);
+  border: 2px solid var(--border);
+  padding: 14px 20px;
+  font-weight: bold;
+  text-decoration: none;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Classe utilitária para textos exclusivos de leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   4. ESTRUTURA E CONTAINER
+   ========================================================= */
+header,
+main,
+footer {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+section {
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+footer {
+  border-top: 2px solid var(--border);
+  margin-top: 32px;
+}
+
+/* =========================================================
+   5. BARRA DE ACESSIBILIDADE E BOTÕES
+   ========================================================= */
+.barra-acessibilidade {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 24px;
+}
+
+button {
+  background-color: var(--primary);
+  color: var(--primary-text);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 18px;
+  min-height: 48px; /* Área mínima recomendada para toque/clique */
+  min-width: 48px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* =========================================================
+   6. NAVEGAÇÃO E LINKS
+   ========================================================= */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--surface);
+  color: var(--text);
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+main a {
+  color: var(--link);
+  font-weight: bold;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* =========================================================
+   7. PREFERÊNCIAS DO SISTEMA OPERACIONAL
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .barra-acessibilidade button,
+  nav a {
+    width: 100%;
+    text-align: center;
+  }
+}
